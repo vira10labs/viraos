@@ -8,27 +8,44 @@ Repository: https://github.com/vira10labs/viraos
 
 ## Current live test build
 
-### ViraOS test build — 2026-12-16 (live, not a public release)
+### ViraOS 1.6 — test build (might have errors)
 
-- **Status:** current test build for Tomas + Elias; **not a finished public release**
-- **Files:** `ViraOS.iso`, `ViraOS-final.iso`, `ViraOS-testbuild-dec16.iso` (identical copies)
-- **Size:** 1,040,672,768 bytes
-- **SHA-256:** `d6d17ff50f4aff315224532fee8cbb85bb30c629c49ffaec3ce96f982ad7e9c6`
-- **Download:** https://drive.usercontent.google.com/download?id=1o1kdCV_fzR6zWVK0viYgHuuMzdJzjGmg&export=download&confirm=t
-- **What improved:** Safari (real Firefox underneath, Bing default) opens as an inset ViraOS window instead of badly embedded/default-Linux-looking; Mozilla apt repository key fixed; Finder `.deb` installer added (Steam install later proved working on real hardware).
-- **Known errors / limits:**
-  - Storage may report about **1 GB free** even when much more is free.
-  - Settings > Software Update may show a **404 manifest error** (update hosting was not live in this build).
-  - Exact-ISO verification only reached Setup Assistant through the storage choice in QEMU before the VM died in a runtime restart; desktop/Safari on this exact checksum was not click-verified in QEMU.
-  - HP/hardware verdicts were still pending for Iris Xe Safari embedding, Wi-Fi connect, Bluetooth pairing, battery, lid sleep/lock, brightness, Night Shift, camera/mic at ship time.
-  - Installed apps did not yet reliably get their real icon + proper Launchpad opening; App Store catalog/icon sizing was still being improved.
-  - Secure Boot must be off; Fortnite/Epic Linux-beta conformance is not in this build.
+- **Status:** current live test build; **might have errors** — not a finished, error-free public release
+- **Release:** https://github.com/vira10labs/viraos/releases/tag/v1.6
+- **Download:** https://drive.usercontent.google.com/download?id=1LX__OkEnAOMuT7SC_p81T9jY-NEXhgrw&export=download&confirm=t
+- **SHA-256:** `0c86026997255f5d5ff6a0cf4c9d81036005ede749529dd1eaa83ffdc0960406`
+- **Secure Boot:** turn Secure Boot **OFF** before booting.
+- **Writing the USB:** use **DD mode** when writing the image to USB.
+- **Keep on USB — never erase:** choose **Keep on USB**. **Never choose Erase** on a machine/drive you care about; erase really erases the whole drive.
+- **UTM / virtual machines:** in UTM, the virtio display can give a **black screen** — use **std VGA** (standard VGA) instead of virtio for the display.
+- **Nvidia:** Nvidia graphics **may have issues** in this build.
+- **Updating from 1.4:** ViraOS **1.4 cannot update to 1.6 via Software Update** — download 1.6 and write/boot it fresh instead.
 
 ---
 
 ## Old builds — UNRECOMMENDED
 
 Publish these only as clearly labelled prerelease/archive entries, if at all. Suggested GitHub setting for every entry in this section: **pre-release**, title prefixed with **UNRECOMMENDED**.
+
+### UNRECOMMENDED — ViraOS 1.5
+
+- **Known errors:** the desktop **didn't load in a VM**.
+
+### UNRECOMMENDED — ViraOS 1.4
+
+- **Known errors:** **slow**; blur arrived **late**; Safari titlebar **crash**. Also, 1.4 **cannot update to 1.6 via Software Update**.
+
+### UNRECOMMENDED — ViraOS 1.3
+
+- **Known errors:** Safari was **slow**; buttons **crashed**; account was **lost**.
+
+### UNRECOMMENDED — ViraOS 1.2
+
+- **Known errors:** **superseded** by later builds; do not use instead of the current test build.
+
+### UNRECOMMENDED — ViraOS 1.1
+
+- **Known errors (long fault list, summary):** an early build with a long list of faults across the desktop and core apps — browser/Safari behaviour and window embedding, Wi-Fi/Bluetooth pairing, battery/power reporting, function keys, storage reporting, audio/volume, About/settings crashes, light/dark contrast, installer/persistence/update safety, and other hardware support that was missing or unverified. Superseded many times over; historical only.
 
 ### UNRECOMMENDED — overnight build before Safari-embedding fix — 2026-12-16
 
@@ -121,26 +138,6 @@ These were intermediate attempts while fixing Safari window embedding. They were
 - **Download:** https://drive.usercontent.google.com/download?id=1PMxwjh0WoNHlwKAUMmmrm4JHletSSdUP&export=download&confirm=t
 - **Why it exists:** first build where the dead-click bug was root-caused (openbox frame mousebinds swallowing presses) and verified by full mouse click-through in QEMU.
 - **Known errors / missing later work:** no full Wi-Fi/Bluetooth firmware bundle yet (Wi-Fi drivers missing on Tomas's HP), no later installer/persistence/storage/update system, no real-Firefox Safari window, no overnight hardware fixes. Historical fallback only.
-
----
-
-## In-development builds — do not publish yet
-
-These files existed locally while the next version was being built. They are **not** old public versions and should not be published until Tomas says that version is finished and verified.
-
-### NOT RELEASED — `ViraOS-nextversion.iso`
-
-- **Size:** 942,548,992 bytes
-- **SHA-256:** `b643d52129441fa6be0d4d9fbca4bcf910c3b557852d5059616152382cb7cdaa`
-- **Download:** not published
-- **Status:** next-version work in progress (update hosting/channels, storage fix, lid sleep/lock, Fortnite/Secure Boot investigation). Hardware verdicts pending; BitLocker zero-prompt behaviour is not guaranteed.
-
-### NOT RELEASED — `ViraOS-nextversion-final.iso`
-
-- **Size:** 1,083,377,664 bytes
-- **SHA-256:** `0f4c84d1dc21d37a4470a8ab67ec0c31609093ab4bd6a8bb0ccc6aff450e1517`
-- **Download:** not published
-- **Status:** local next-version candidate only. Do not publish until the finished ISO is verified and Tomas approves release; installed-app icons/Launchpad, App Store catalog/icon sizing, lid behaviour and update publishing still need final proof.
 
 ---
 
